@@ -1,0 +1,113 @@
+<!doctype html>
+<html lang="en-GB">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <title>Rotunda</title>
+    <meta name="description" content="One door. Eight billion people. An idle game." />
+    <link rel="icon" href="favicon.svg" type="image/svg+xml" />
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <!-- Sign in -->
+    <section id="auth" class="overlay" hidden>
+      <form id="auth-form" class="card" autocomplete="on">
+        <div class="logo big" aria-label="Rotunda"><span>R</span><i class="o"></i><span>TUNDA</span></div>
+        <p class="tag">One door. Eight billion people.</p>
+        <label>Name<input name="username" autocomplete="username" required minlength="3" maxlength="20" /></label>
+        <label>Password<input name="password" type="password" autocomplete="current-password" required minlength="6" /></label>
+        <label id="code-row" hidden>Invite code<input name="code" autocomplete="off" /></label>
+        <p id="auth-error" class="error" role="alert"></p>
+        <button type="submit" id="auth-submit" class="primary">Sign in</button>
+        <button type="button" id="auth-toggle" class="link">New here? Create an account</button>
+      </form>
+    </section>
+
+    <!-- Game -->
+    <main id="game" hidden>
+      <header class="top">
+        <div class="logo" aria-label="Rotunda"><span>R</span><i class="o"></i><span>TUNDA</span></div>
+        <div class="progress">
+          <div class="progress-label"><span id="h-people">0</span> <em>of 8,000,000,000 through</em></div>
+          <div class="bar"><div id="h-bar"></div></div>
+        </div>
+        <div class="who">
+          <span id="h-name"></span>
+          <button id="theme" class="link">Light</button>
+          <button id="logout" class="link">Sign out</button>
+        </div>
+      </header>
+
+      <section class="stage">
+        <canvas id="scene" aria-label="The revolving door. Draw circles on it to spin it."></canvas>
+        <div class="setting" id="h-tier">Corner shop</div>
+        <div class="hint" id="hint">Draw circles on the door to spin it</div>
+        <div class="readout">
+          <div><b id="h-money">0</b><span>money</span></div>
+          <div><b id="h-income">0</b><span>per second</span></div>
+          <div><b id="h-rate">0</b><span>people / s</span></div>
+          <div><b id="h-speed">0</b><span>turns / s</span></div>
+          <div><b id="h-queue">0</b><span>waiting</span></div>
+        </div>
+        <button id="push" class="push" title="Space">Push</button>
+      </section>
+
+      <aside class="panel">
+        <nav class="tabs" role="tablist">
+          <button data-tab="upgrades" class="on">Upgrades</button>
+          <button data-tab="reopen">Reopen</button>
+          <button data-tab="board">Board</button>
+          <button data-tab="stats">Stats</button>
+        </nav>
+
+        <div class="tab" id="tab-upgrades">
+          <div class="buyamt">
+            Buy <button data-amt="1" class="on">×1</button><button data-amt="10">×10</button><button data-amt="max">max</button>
+          </div>
+          <ul id="upgrades" class="list"></ul>
+        </div>
+
+        <div class="tab" id="tab-reopen" hidden>
+          <p class="note">
+            Close up, sell the building and reopen with a fresh door. Everything bought with money resets.
+            You keep <b>Spin Energy</b>: spend it on perks below, and every point ever earned adds
+            <b id="r-passive">1%</b> to all income.
+          </p>
+          <div class="reopen-box">
+            <div><span>Spin Energy</span><b id="r-energy">0</b></div>
+            <div><span>Reopening now gives</span><b id="r-gain">0</b></div>
+            <div class="small" id="r-next"></div>
+            <button id="reopen" class="primary">Reopen</button>
+          </div>
+          <ul id="perks" class="list"></ul>
+        </div>
+
+        <div class="tab" id="tab-board" hidden>
+          <table class="board">
+            <thead><tr><th>#</th><th>Player</th><th>People through</th><th>Reopens</th></tr></thead>
+            <tbody id="board"></tbody>
+          </table>
+          <p class="small">All-time people through the door, across every reopening.</p>
+        </div>
+
+        <div class="tab" id="tab-stats" hidden>
+          <dl id="stats" class="stats"></dl>
+        </div>
+      </aside>
+    </main>
+
+    <!-- Messages -->
+    <div id="toast" class="toast" hidden></div>
+    <section id="modal" class="overlay" hidden>
+      <div class="card">
+        <div id="modal-body"></div>
+        <div class="row">
+          <button id="modal-cancel" class="link" hidden>Cancel</button>
+          <button id="modal-ok" class="primary">OK</button>
+        </div>
+      </div>
+    </section>
+
+    <script type="module" src="main.js"></script>
+  </body>
+</html>

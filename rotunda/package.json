@@ -1,0 +1,15 @@
+{
+  "name": "rotunda",
+  "private": true,
+  "type": "module",
+  "description": "Rotunda: one revolving door, eight billion people. An idle game.",
+  "scripts": {
+    "dev": "node server/local.mjs",
+    "sim": "node sim/balance.mjs",
+    "check": "node sim/logic-check.mjs && node sim/api-check.mjs",
+    "deploy": "bash deploy/deploy.sh"
+  },
+  "engines": {
+    "node": ">=20"
+  }
+}
